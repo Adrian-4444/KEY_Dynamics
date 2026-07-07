@@ -69,7 +69,7 @@ export default function AdminDashboard() {
     recent_attempts: AuditLog[];
   } | null>(null);
 
-  const [mlComparisons, setMlComparisons] = useState<Dict<PerformanceMetric> | null>(null);
+  const [mlComparisons, setMlComparisons] = useState<Record<string, PerformanceMetric> | null>(null);
   const [selectedAlgo, setSelectedAlgo] = useState("Random Forest");
   const [activeModelName, setActiveModelName] = useState("");
   const [error, setError] = useState("");
@@ -318,7 +318,7 @@ export default function AdminDashboard() {
               </h3>
               <p className="text-[11px] text-slate-400 mt-0.5">Evaluate the accuracy, error rates, and confusion matrices across 7 machine learning models</p>
             </div>
-            
+
             {/* Algorithm Select */}
             <div className="flex items-center gap-2">
               <span className="text-[10px] text-slate-405 uppercase font-bold tracking-wide">Detailed Analysis:</span>
@@ -340,8 +340,8 @@ export default function AdminDashboard() {
             {/* Left: Overall Accuracy Bar Chart */}
             <div className="lg:col-span-6 h-64 relative">
               {mlChartData && (
-                <Bar 
-                  data={mlChartData} 
+                <Bar
+                  data={mlChartData}
                   options={{
                     responsive: true,
                     maintainAspectRatio: false,
@@ -350,7 +350,7 @@ export default function AdminDashboard() {
                       y: { min: 0, max: 100, grid: { color: "rgba(255, 255, 255, 0.05)" }, ticks: { color: "#94a3b8" } },
                       x: { grid: { display: false }, ticks: { color: "#94a3b8" } }
                     }
-                  }} 
+                  }}
                 />
               )}
             </div>
@@ -464,13 +464,12 @@ export default function AdminDashboard() {
                       )}
                     </td>
                     <td className="px-6 py-3.5 whitespace-nowrap">
-                      <span className={`text-[10px] font-bold uppercase ${
-                        log.risk_level === "Low" 
-                          ? "text-emerald-400" 
-                          : log.risk_level === "Medium"
-                            ? "text-yellow-400"
-                            : "text-rose-400"
-                      }`}>
+                      <span className={`text-[10px] font-bold uppercase ${log.risk_level === "Low"
+                        ? "text-emerald-400"
+                        : log.risk_level === "Medium"
+                          ? "text-yellow-400"
+                          : "text-rose-400"
+                        }`}>
                         {log.risk_level || "Low"}
                       </span>
                     </td>
